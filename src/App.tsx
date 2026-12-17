@@ -6,6 +6,7 @@ import {
   Table, Activity, GitBranch
 } from 'lucide-react';
 import { LABS_DATA } from './data/labData';
+import { DiagramsViewer } from './components/DiagramsViewer';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'labs' | 'simulator' | 'viva' | 'ai' | 'report'>('labs');
@@ -348,6 +349,11 @@ export default function App() {
                             </div>
                           </div>
                         )}
+
+                        {/* Interactive Circuit Schematics & Timing Diagrams */}
+                        <div className="p-4 border-b border-slate-800 bg-slate-950">
+                          <DiagramsViewer labId={selectedLabId} experimentIndex={idx} />
+                        </div>
                         
                         {/* VHDL Code Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-800">
