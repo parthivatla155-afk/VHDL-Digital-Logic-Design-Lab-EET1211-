@@ -1,0 +1,6 @@
+{
+  "name": "VHDL Digital Logic Design Lab (EET1211)",
+  "description": "Comprehensive interactive VHDL lab manual platform covering Labs 0-6 with VHDL code, circuit simulations, truth tables, and viva prep.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
