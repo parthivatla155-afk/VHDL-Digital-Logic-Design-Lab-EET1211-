@@ -66,7 +66,28 @@ end sample_circuit;`,
         codeArchitecture: `architecture Behavioral of sample_circuit is
 begin
     Y <= A and B;
-end Behavioral;`
+end Behavioral;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_sample_circuit is
+end tb_sample_circuit;
+
+architecture sim of tb_sample_circuit is
+    signal A, B : STD_LOGIC := '0';
+    signal Y    : STD_LOGIC;
+begin
+    uut: entity work.sample_circuit port map (A => A, B => B, Y => Y);
+    
+    stim_process: process
+    begin
+        A <= '0'; B <= '0'; wait for 10 ns;
+        A <= '0'; B <= '1'; wait for 10 ns;
+        A <= '1'; B <= '0'; wait for 10 ns;
+        A <= '1'; B <= '1'; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
@@ -136,9 +157,10 @@ architecture sim of tb_basic_gates is
     signal A, B : STD_LOGIC := '0';
     signal y_and, y_or, y_not, y_nand, y_nor, y_xor : STD_LOGIC;
 begin
-    uut: entity work.basic_gates port map (A=>A, B=>B, y_and=>y_and, y_or=>y_or, y_not=>y_not, y_nand=>y_nand, y_nor=>y_nor, y_xor=>y_xor);
+    uut: entity work.basic_gates 
+        port map (A=>A, B=>B, y_and=>y_and, y_or=>y_or, y_not=>y_not, y_nand=>y_nand, y_nor=>y_nor, y_xor=>y_xor);
     
-    process
+    stim_process: process
     begin
         A <= '0'; B <= '0'; wait for 10 ns;
         A <= '0'; B <= '1'; wait for 10 ns;
@@ -216,7 +238,27 @@ begin
     term2 <= not (A and D);
     term3 <= not ((not C) and (not D));
     Z     <= not (term1 and term2 and term3);
-end structural;`
+end structural;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_nand_expr is
+end tb_nand_expr;
+
+architecture sim of tb_nand_expr is
+    signal A, B, C, D : STD_LOGIC := '0';
+    signal Z          : STD_LOGIC;
+begin
+    uut: entity work.nand_expr port map (A=>A, B=>B, C=>C, D=>D, Z=>Z);
+    
+    stim_process: process
+    begin
+        A <= '0'; B=>'0'; C=>'0'; D=>'0'; wait for 10 ns;
+        A <= '1'; B=>'1'; C=>'1'; D=>'0'; wait for 10 ns;
+        A <= '1'; B=>'0'; C=>'0'; D=>'1'; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
@@ -271,7 +313,29 @@ begin
          ((not A) and B and C) or
          (A and (not B) and (not C)) or
          (A and B and (not C));
-end dataflow;`
+end dataflow;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_func_sum1 is
+end tb_func_sum1;
+
+architecture sim of tb_func_sum1 is
+    signal A, B, C : STD_LOGIC := '0';
+    signal F       : STD_LOGIC;
+begin
+    uut: entity work.func_sum1 port map (A=>A, B=>B, C=>C, F=>F);
+    
+    stim_process: process
+    begin
+        A <= '0'; B <= '0'; C <= '0'; wait for 10 ns;
+        A <= '0'; B <= '0'; C <= '1'; wait for 10 ns;
+        A <= '0'; B <= '1'; C <= '1'; wait for 10 ns;
+        A <= '1'; B <= '0'; C <= '0'; wait for 10 ns;
+        A <= '1'; B <= '1'; C <= '0'; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
@@ -319,7 +383,28 @@ end half_adder;`,
 begin
     Sum   <= A xor B;
     Carry <= A and B;
-end dataflow;`
+end dataflow;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_half_adder is
+end tb_half_adder;
+
+architecture sim of tb_half_adder is
+    signal A, B : STD_LOGIC := '0';
+    signal Sum, Carry : STD_LOGIC;
+begin
+    uut: entity work.half_adder port map (A=>A, B=>B, Sum=>Sum, Carry=>Carry);
+    
+    stim_process: process
+    begin
+        A <= '0'; B <= '0'; wait for 10 ns;
+        A <= '0'; B <= '1'; wait for 10 ns;
+        A <= '1'; B <= '0'; wait for 10 ns;
+        A <= '1'; B <= '1'; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
@@ -373,7 +458,30 @@ begin
              "0100" when "110",
              "1000" when "111",
              "0000" when others;
-end selected;`
+end selected;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_decoder_2to4 is
+end tb_decoder_2to4;
+
+architecture sim of tb_decoder_2to4 is
+    signal En : STD_LOGIC := '0';
+    signal Sel : STD_LOGIC_VECTOR(1 downto 0) := "00";
+    signal Y   : STD_LOGIC_VECTOR(3 downto 0);
+begin
+    uut: entity work.decoder_2to4 port map (En=>En, Sel=>Sel, Y=>Y);
+    
+    stim_process: process
+    begin
+        En <= '0'; Sel <= "00"; wait for 10 ns;
+        En <= '1'; Sel <= "00"; wait for 10 ns;
+        En <= '1'; Sel <= "01"; wait for 10 ns;
+        En <= '1'; Sel <= "10"; wait for 10 ns;
+        En <= '1'; Sel <= "11"; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
@@ -426,7 +534,29 @@ begin
              D(2) when "10",
              D(3) when "11",
              '0'  when others;
-end selected;`
+end selected;`,
+        testbench: `library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity tb_mux_4to1 is
+end tb_mux_4to1;
+
+architecture sim of tb_mux_4to1 is
+    signal D   : STD_LOGIC_VECTOR(3 downto 0) := "1010";
+    signal Sel : STD_LOGIC_VECTOR(1 downto 0) := "00";
+    signal Y   : STD_LOGIC;
+begin
+    uut: entity work.mux_4to1 port map (D=>D, Sel=>Sel, Y=>Y);
+    
+    stim_process: process
+    begin
+        Sel <= "00"; wait for 10 ns;
+        Sel <= "01"; wait for 10 ns;
+        Sel <= "10"; wait for 10 ns;
+        Sel <= "11"; wait for 10 ns;
+        wait;
+    end process;
+end sim;`
       }
     ],
     postLab: [
